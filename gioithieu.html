@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kiến Trúc - Bến Nhà Rồng</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(to right, #eef3ff, #f8fbff);
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header{
+    background-image: url("https://sacotravel.com/wp-content/uploads/2024/01/image_rwh1622796161.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+header::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+}
+
+header h1{
+    position: relative;
+    z-index: 1;
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+/* ===== NAV ===== */
+nav{
+    background: #123d7a;
+    display: flex;
+    justify-content: center;
+}
+
+nav a{
+    color: white;
+    padding: 14px 22px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    background: #ff9800;
+    border-radius: 20px;
+}
+
+/* ===== SECTION ===== */
+section{
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.content-block{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.reverse{
+    flex-direction: row-reverse;
+}
+
+.content-block img{
+    width: 45%;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.content-block img:hover{
+    transform: scale(1.03);
+}
+
+.content-block p{
+    width: 55%;
+    font-size: 17px;
+    color: #333;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background: #0b3d91;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Kiến Trúc Bến Nhà Rồng</h1>
+</header>
+
+<nav>
+    <a href="index.html">Trang chủ</a>
+    <a href="gioithieu.html">Kiến Trúc</a>
+    <a href="lienhe.html">Lịch sử</a>
+    <a href="dangky.html">Đăng ký vé</a>
+</nav>
+
+<section>
+
+<div class="content-block">
+    <img src="https://assets.isu.pub/document-structure/230623100117-641f7af55fa3ac3dfd1d13bb9ed7c061/v1/3880b4f22fda0948be277211ab879d3f.jpeg?width=720&quality=85%2C50" 
+         alt="Bến Nhà Rồng từ phía trên">
+    <p>
+        <strong>Bến Nhà Rồng</strong> được xây dựng theo kiểu <strong>kiến trúc phương Tây</strong>, 
+        bao quanh là hành lang và những vòm cuốn tinh tế.
+        Điểm đặc biệt là <strong>hai con rồng châu đầu vào mặt trăng trên nóc nhà</strong> – hình ảnh 
+        <strong>“lưỡng long chầu nguyệt”</strong>, biểu tượng quen thuộc trong 
+        <strong>nghệ thuật kiến trúc Việt Nam</strong>.
+    </p>
+</div>
+
+<div class="content-block reverse">
+    <img src="https://images2.thanhnien.vn/528068263637045248/2025/10/22/edit_photo_rlijdlapnu-1761112061.jpg" 
+         alt="Phù hiệu đầu ngựa và mỏ neo">
+    <p>
+        Giữa hai con rồng là <strong>phù hiệu hình đầu ngựa và mỏ neo</strong>. 
+        Đầu ngựa tượng trưng cho <strong>thời kỳ vận tải bằng xe ngựa kéo</strong>, 
+        còn mỏ neo đại diện cho <strong>ngành hàng hải và tàu thuyền</strong>.
+    </p>
+</div>
+
+<div class="content-block">
+    <img src="https://thuyensaigon.vn/upload/elfinder/B%E1%BA%BEN%20NH%C3%80%20R%E1%BB%92NG/du-lich-ben-nha-rong-va-kham-pha-bao-tang-ho-chi-minh-ben-nha-rong-9.png" 
+         alt="Bến Nhà Rồng ban đêm">
+    <p>
+        Với <strong>kiến trúc độc đáo</strong> và <strong>giá trị lịch sử sâu sắc</strong>, 
+        công trình được gọi là <strong>“Nhà Rồng”</strong>.
+        Trải qua nhiều lần trùng tu, nơi đây vẫn giữ được <strong>vẻ đẹp cổ kính</strong> 
+        và trở thành <strong>điểm tham quan, tìm hiểu lịch sử nổi tiếng của thành phố</strong>.
+    </p>
+</div>
+
+</section>
+
+<footer>
+<p>Lớp 12N | Nguyễn Ngọc Linh Đan - Lê Thị Kim Tú - Nguyễn Huỳnh Khánh Linh - Bùi Mai Nguyên | 01/03/2026</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đăng ký vé</title>
+
+<style>
+body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin:0;
+    background: linear-gradient(to right, #eaf2ff, #f8fbff);
+}
+
+/* HEADER */
+header{
+    background-image: url("https://sacotravel.com/wp-content/uploads/2024/01/image_rwh1622796161.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: white;
+    text-align:center;
+    padding:70px 20px;
+}
+
+header::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(0,0,0,0.5);
+}
+
+header h1{
+    position:relative;
+    z-index:1;
+    font-size:30px;
+}
+
+/* NAV */
+nav{
+    background:#123d7a;
+    display:flex;
+    justify-content:center;
+}
+
+nav a{
+    color:white;
+    padding:14px 20px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    background:#ff9800;
+    border-radius:20px;
+}
+
+/* SECTION */
+section{
+    padding:40px 20px;
+}
+
+/* FORM */
+form{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    max-width:650px;
+    margin:auto;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+}
+
+label{
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0 20px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+input:focus{
+    border-color:#0b3d91;
+    outline:none;
+    box-shadow:0 0 5px rgba(11,61,145,0.3);
+}
+
+/* PHẦN ĐẶT VÉ */
+.ticket-container{
+    margin-top:30px;
+    background:#f5f9ff;
+    padding:25px;
+    border-radius:20px;
+}
+
+.ticket-header{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    font-weight:bold;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.ticket-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.ticket-row div:first-child{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    font-size:16px;
+}
+
+.ticket-row input[type="checkbox"]{
+    width:22px;
+    height:22px;
+    accent-color:#0b3d91;
+    cursor:pointer;
+}
+
+.ticket-row div:last-child{
+    display:flex;
+    justify-content:center;
+}
+
+.quantity-box{
+    display:flex;
+    align-items:center;
+    background:white;
+    border-radius:30px;
+    padding:6px 12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    gap:12px;
+}
+
+.quantity-box button{
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#0b3d91;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.quantity-box button:hover{
+    background:#ff9800;
+    transform:scale(1.1);
+}
+
+.quantity-box input{
+    width:45px;
+    text-align:center;
+    border:none;
+    font-size:16px;
+    font-weight:bold;
+    background:transparent;
+}
+
+.quantity-box input:focus{
+    outline:none;
+}
+
+/* NÚT */
+input[type=submit]{
+    background:#0b3d91;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    border:none;
+    border-radius:30px;
+    padding:14px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+input[type=submit]:hover{
+    background:#ff9800;
+    transform:translateY(-2px);
+}
+
+/* TRANG THÀNH CÔNG */
+.success-message{
+    display:none;
+    background:white;
+    max-width:650px;
+    margin:50px auto;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.success-message h2{
+    color:#0b3d91;
+}
+
+footer{
+    background:#0b3d91;
+    color:white;
+    text-align:center;
+    padding:12px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Đăng ký vé tham quan</h1>
+</header>
+
+<nav>
+    <a href="#">Trang chủ</a>
+    <a href="#">Kiến trúc</a>
+    <a href="#">Lịch sử</a>
+    <a href="#">Đăng ký vé</a>
+</nav>
+
+<section>
+
+<form id="ticketForm" onsubmit="showSuccess(event)">
+
+<label>Họ và tên:</label>
+<input type="text" required>
+
+<label>Email:</label>
+<input type="email" required>
+
+<label>Số điện thoại:</label>
+<input type="tel" required>
+
+<label>Ngày tham quan:</label>
+<input type="date" required>
+
+<div class="ticket-container">
+
+<div class="ticket-header">
+<div>Loại vé</div>
+<div>Số lượng</div>
+</div>
+
+<div class="ticket-row">
+<div>
+<input type="checkbox"> Người lớn
+</div>
+<div>
+<div class="quantity-box">
+<button type="button" onclick="decrease('adult')">−</button>
+<input type="text" id="adult" value="0" readonly>
+<button type="button" onclick="increase('adult')">+</button>
+</div>
+</div>
+</div>
+
+<div class="ticket-row">
+<div>
+<input type="checkbox"> Trẻ em
+</div>
+<div>
+<div class="quantity-box">
+<button type="button" onclick="decrease('child')">−</button>
+<input type="text" id="child" value="0" readonly>
+<button type="button" onclick="increase('child')">+</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<input type="submit" value="Đăng ký ngay">
+
+</form>
+
+<div class="success-message" id="successBox">
+<h2>🎉 Đăng ký thành công!</h2>
+<p>Cảm ơn bạn đã đăng ký vé tham quan Bến Nhà Rồng.</p>
+<p>Chúng tôi sẽ liên hệ xác nhận sớm nhất.</p>
+</div>
+
+</section>
+
+<footer>
+<p>Lớp 12N | 01/03/2026</p>
+</footer>
+
+<script>
+function increase(id){
+let input = document.getElementById(id);
+input.value = parseInt(input.value) + 1;
+}
+
+function decrease(id){
+let input = document.getElementById(id);
+if(parseInt(input.value) > 0){
+input.value = parseInt(input.value) - 1;
+}
+}
+
+function showSuccess(event){
+event.preventDefault();
+document.getElementById("ticketForm").style.display="none";
+document.getElementById("successBox").style.display="block";
+}
+</script>
+
+</body>
+</html>
